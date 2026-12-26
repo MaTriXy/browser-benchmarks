@@ -1,0 +1,1 @@
+docker run --rm --network none --cpus 4 --memory 8g -v "$PWD:/b:ro" -w /b mcr.microsoft.com/playwright:v1.62.1-noble bash -c 'mkdir /tmp/test; cp -r .cache package lp bench.py /tmp/test/; cd /tmp/test; /ms-playwright/chromium_headless_shell-*/chrome-linux/headless_shell --version >&2; python3 bench.py'

@@ -1,0 +1,28 @@
+Linux instabox-browser-bench 6.18.60-instabox #1 SMP PREEMPT_DYNAMIC 2026-10-30 00:00:00 UTC x86_64 GNU/Linux
+4
+               total        used        free      shared  buff/cache   available
+Mem:            8032         634        6404           0        1419        7397
+Swap:           4095           0        4095
+usage_usec 40660130
+user_usec 30271087
+system_usec 10389043
+nice_usec 0
+nr_periods 0
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+1.0.11
+blood-browser 0.1.1
+Google Chrome for Testing 151.0.7922.108
+v22.23.5
+go version go1.27.5 linux/amd64
+usage_usec 312358801
+user_usec 180305094
+system_usec 132053706
+nice_usec 0
+nr_periods 0
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0

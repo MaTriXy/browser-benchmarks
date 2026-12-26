@@ -1,0 +1,30 @@
+135 visits
+Lightpanda valid at load 45 final text 45 wins 9 actions [True, True, True]
+failed []
+Blood valid at load 45 final text 45 wins 6 actions [True, True, True]
+failed []
+Chromium valid at load 45 final text 45 wins 0 actions [True, True, True]
+failed []
+strict False ['Hacker News', 'Wikipedia', 'React', 'GitHub', 'MDN', 'BBC', 'Next.js', 'Python', 'Apple', 'Cloudflare', 'Svelte', 'Mozilla', 'TodoMVC', 'NASA', 'Rust']
+Lightpanda {'ms': 237, 'pss': 53.2, 'f1': 0.9713755222033111} F1>=.9 11
+Blood {'ms': 290, 'pss': 101.6, 'f1': 1.0} F1>=.9 15
+Chromium {'ms': 395, 'pss': 261.2, 'f1': 1.0} F1>=.9 15
+strict True ['Hacker News', 'Wikipedia', 'GitHub', 'MDN', 'BBC', 'Next.js', 'Python', 'Cloudflare', 'TodoMVC', 'NASA', 'Rust']
+Lightpanda {'ms': 237, 'pss': 53.2, 'f1': 0.9796075413620623} F1>=.9 11
+Blood {'ms': 290, 'pss': 83.5, 'f1': 1.0} F1>=.9 11
+Chromium {'ms': 285, 'pss': 261.2, 'f1': 1.0} F1>=.9 11
+Hacker News 3 [('Lightpanda', 307, 1.0), ('Blood', 373, 1.0), ('Chromium', 376, 1.0)]
+Wikipedia 3 [('Lightpanda', 145, 0.937), ('Blood', 290, 0.963), ('Chromium', 285, 1.0)]
+React 3 [('Lightpanda', 314, 0.884), ('Blood', 315, 0.998), ('Chromium', 395, 1.0)]
+GitHub 3 [('Lightpanda', 673, 0.904), ('Blood', 494, 1.0), ('Chromium', 631, 1.0)]
+MDN 3 [('Lightpanda', 120, 0.999), ('Blood', 239, 1.0), ('Chromium', 218, 1.0)]
+BBC 3 [('Lightpanda', 1387, 0.999), ('Blood', 1050, 0.994), ('Chromium', 1149, 1.0)]
+Next.js 3 [('Lightpanda', 283, 0.93), ('Blood', 587, 1.0), ('Chromium', 516, 1.0)]
+Python 3 [('Lightpanda', 75, 0.971), ('Blood', 102, 1.0), ('Chromium', 188, 1.0)]
+Apple 3 [('Lightpanda', 253, 0.785), ('Blood', 548, 1.0), ('Chromium', 792, 1.0)]
+Cloudflare 3 [('Lightpanda', 237, 0.98), ('Blood', 229, 1.0), ('Chromium', 281, 1.0)]
+Svelte 3 [('Lightpanda', 208, 0.682), ('Blood', 157, 1.0), ('Chromium', 409, 1.0)]
+Mozilla 3 [('Lightpanda', 107, 0.497), ('Blood', 290, 1.0), ('Chromium', 853, 1.0)]
+TodoMVC 3 [('Lightpanda', 160, 1.0), ('Blood', 154, 1.0), ('Chromium', 201, 1.0)]
+NASA 3 [('Lightpanda', 404, 0.975), ('Blood', 384, 1.0), ('Chromium', 570, 1.0)]
+Rust 3 [('Lightpanda', 65, 0.981), ('Blood', 91, 1.0), ('Chromium', 176, 1.0)]

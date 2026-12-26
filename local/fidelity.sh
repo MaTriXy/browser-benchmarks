@@ -1,0 +1,1 @@
+docker run --rm --network none --cpus 4 --memory 8g -v "$PWD:/b:ro" -w /b mcr.microsoft.com/playwright:v1.62.1-noble bash -c 'cp fidelity.mjs /tmp/; ln -s /b/.cache/bb-bench/demo-*-*/node_modules /tmp/node_modules; node /tmp/fidelity.mjs'

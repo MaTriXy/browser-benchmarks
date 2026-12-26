@@ -1,0 +1,46 @@
+site,url,browser,paired_rounds,median_ms,median_pss_mib,median_word_f1,passes,attempts
+Hacker News,https://news.ycombinator.com/,Lightpanda,3,307,24.8,1.0,3,3
+Hacker News,https://news.ycombinator.com/,Blood,3,373,26,1.0,3,3
+Hacker News,https://news.ycombinator.com/,Chromium,3,376,208.7,1.0,3,3
+Wikipedia,https://en.wikipedia.org/wiki/Web_browser,Lightpanda,3,145,66.2,0.9374833732375631,3,3
+Wikipedia,https://en.wikipedia.org/wiki/Web_browser,Blood,3,290,105.6,0.9633215962441315,3,3
+Wikipedia,https://en.wikipedia.org/wiki/Web_browser,Chromium,3,285,285,1.0,3,3
+React,https://react.dev/,Lightpanda,3,314,65.8,0.8837000449034575,3,3
+React,https://react.dev/,Blood,3,315,109.2,0.9979777553083923,3,3
+React,https://react.dev/,Chromium,3,395,257.7,1.0,3,3
+GitHub,https://github.com/microsoft/playwright,Lightpanda,3,673,101.7,0.9039021549213745,3,3
+GitHub,https://github.com/microsoft/playwright,Blood,3,494,203.3,1.0,3,3
+GitHub,https://github.com/microsoft/playwright,Chromium,3,631,329.9,1.0,3,3
+MDN,https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction,Lightpanda,3,120,53.2,0.9994428969359331,3,3
+MDN,https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction,Blood,3,239,65.5,1.0,3,3
+MDN,https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction,Chromium,3,218,261.2,1.0,3,3
+BBC,https://www.bbc.com/news,Lightpanda,3,1387,156.5,0.9989173583543847,3,3
+BBC,https://www.bbc.com/news,Blood,3,1050,306.6,0.9938383472272563,3,3
+BBC,https://www.bbc.com/news,Chromium,3,1149,401.8,1.0,3,3
+Next.js,https://nextjs.org/docs,Lightpanda,3,283,105.1,0.9296875,3,3
+Next.js,https://nextjs.org/docs,Blood,3,587,152.7,1.0,3,3
+Next.js,https://nextjs.org/docs,Chromium,3,516,302.9,1.0,3,3
+Python,https://docs.python.org/3/tutorial/introduction.html,Lightpanda,3,75,30.9,0.9713755222033111,3,3
+Python,https://docs.python.org/3/tutorial/introduction.html,Blood,3,102,83.5,1.0,3,3
+Python,https://docs.python.org/3/tutorial/introduction.html,Chromium,3,188,230.9,1.0,3,3
+Apple,https://www.apple.com/,Lightpanda,3,253,55.6,0.7849271240668325,3,3
+Apple,https://www.apple.com/,Blood,3,548,101.6,1.0,3,3
+Apple,https://www.apple.com/,Chromium,3,792,384.5,1.0,3,3
+Cloudflare,https://blog.cloudflare.com/,Lightpanda,3,237,52.5,0.9796075413620623,3,3
+Cloudflare,https://blog.cloudflare.com/,Blood,3,229,74.5,1.0,3,3
+Cloudflare,https://blog.cloudflare.com/,Chromium,3,281,259.1,1.0,3,3
+Svelte,https://svelte.dev/,Lightpanda,3,208,48.6,0.6816479400749064,3,3
+Svelte,https://svelte.dev/,Blood,3,157,213.2,1.0,3,3
+Svelte,https://svelte.dev/,Chromium,3,409,348.5,1.0,3,3
+Mozilla,https://www.mozilla.org/en-US/firefox/new/,Lightpanda,3,107,34.9,0.496551724137931,3,3
+Mozilla,https://www.mozilla.org/en-US/firefox/new/,Blood,3,290,92.3,1.0,3,3
+Mozilla,https://www.mozilla.org/en-US/firefox/new/,Chromium,3,853,252,1.0,3,3
+TodoMVC,https://todomvc.com/examples/react/dist/,Lightpanda,3,160,45.4,1.0,3,3
+TodoMVC,https://todomvc.com/examples/react/dist/,Blood,3,154,48.5,1.0,3,3
+TodoMVC,https://todomvc.com/examples/react/dist/,Chromium,3,201,221.7,1.0,3,3
+NASA,https://www.nasa.gov/,Lightpanda,3,404,66.4,0.9746524938675388,3,3
+NASA,https://www.nasa.gov/,Blood,3,384,130.7,1.0,3,3
+NASA,https://www.nasa.gov/,Chromium,3,570,423.8,1.0,3,3
+Rust,https://doc.rust-lang.org/book/,Lightpanda,3,65,32.4,0.9808027923211169,3,3
+Rust,https://doc.rust-lang.org/book/,Blood,3,91,40.1,1.0,3,3
+Rust,https://doc.rust-lang.org/book/,Chromium,3,176,226.9,1.0,3,3
