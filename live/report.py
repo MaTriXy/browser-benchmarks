@@ -86,7 +86,7 @@ for strict in [False, True]:
             sum(med(s, n, "f1", rounds(s, strict)) >= 0.9 for s in subset),
         )
 with open("sites.csv", "w") as out:
-    w = csv.writer(out)
+    w = csv.writer(out, lineterminator="\n")
     w.writerow(
         [
             "site",

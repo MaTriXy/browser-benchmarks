@@ -10,7 +10,7 @@ for r in rows:
     if r.get("f1") and r.get("ok") and r.get("firstOK") and r.get("action", True):
         groups[r["site"], r["name"]].append(r)
 with open("quality.csv", "w") as f:
-    w = csv.writer(f)
+    w = csv.writer(f, lineterminator="\n")
     w.writerow(
         [
             "site",
