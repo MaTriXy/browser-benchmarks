@@ -1,5 +1,9 @@
 # Lightpanda vs Blood Browser vs Chromium
 
+[![Browser Battle, a panda courier and a ruby knight facing off](media/battle.png)](https://raw.githubusercontent.com/MaTriXy/browser-benchmarks/main/media/browser-battle.mp4)
+
+**[▶ Watch Browser Battle · 32 seconds](https://raw.githubusercontent.com/MaTriXy/browser-benchmarks/main/media/browser-battle.mp4)** · [Animated preview](#browser-battle) · [Graphics and animation source](media/)
+
 **TL;DR** · Choose **Lightpanda** for fast crawling and low memory use. Choose **Blood Browser** when the text an agent reads needs to match what Chromium shows. Blood also had the lowest median shopping time, though the ranges overlap. **All three** completed the interactive checks.
 
 26 December 2026 · [Lightpanda 1.0.11](https://github.com/lightpanda-io/browser/releases/tag/1.0.11) · [Blood Browser 0.1.1](https://github.com/context-dot-dev/blood-browser) · Chromium headless shell 151
@@ -7,6 +11,8 @@
 [Live sites](#live-websites) · [Per-site winners](#per-site-winners) · [Controlled tests](#controlled-tests) · [Compatibility](#compatibility) · [Reproduce](#reproduce)
 
 ## Live websites
+
+![Lightpanda leads on speed and memory. Blood matches Chromium at 90% word F1 or better on 15 of 15 sites.](media/live.png)
 
 135 visits across 15 public pages on a free InstaBox AMD EPYC machine with 4 vCPUs and 8 GB RAM. Each browser visited each page three times in rotating order. All visits returned HTTP 200 and passed the basic content checks.
 
@@ -53,6 +59,8 @@ Times are milliseconds. The last two columns show word overlap with Chromium. A 
 
 ## Controlled tests
 
+![InstaBox 933-page crawl. Lightpanda leads in time and peak memory. Blood has the lowest estimated CPU time.](media/crawl.png)
+
 The same [Lightpanda demo](https://github.com/lightpanda-io/demo/tree/eabe73fa9cf795cf48d8faaacc849489fd5bbe6e) runs on localhost for every engine. The Go crawler visits 933 distinct URLs sequentially. The Puppeteer script opens 100 fresh shopping contexts and checks price, image path, related products and reviews. Each cell summarizes three fresh browser runs. Timing includes driver startup and excludes browser startup.
 
 The [published Blood benchmark](https://github.com/context-dot-dev/blood-browser/blob/a4840bca3cbe787b19ba0860cf8b912774caf823/docs/BENCHMARKS.md) uses this crawl. On our cloud host Blood completed it **3.20× as fast as Chromium** with **97.2% lower peak PSS**. The live test samples memory once and includes internet requests, so the two memory columns measure different things.
@@ -95,6 +103,12 @@ The [published Blood benchmark](https://github.com/context-dot-dev/blood-browser
 | TodoMVC interaction | **Tie** | All nine visits added a task with Enter. |
 
 [Cloud probe](cloud/fidelity.jsonl) · [Local probe](local/fidelity.jsonl) · [Test page and probe](cloud/fidelity.mjs)
+
+## Browser Battle
+
+[![Animated preview of the speed round](media/preview.gif)](https://raw.githubusercontent.com/MaTriXy/browser-benchmarks/main/media/browser-battle.mp4)
+
+[Watch all four rounds with sound](https://raw.githubusercontent.com/MaTriXy/browser-benchmarks/main/media/browser-battle.mp4) · [Round-by-round results](media/)
 
 ## Reproduce
 

@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@fontsource/anton": "^6.0.0",
+    "@fontsource/barlow": "^6.0.0",
+    "@fontsource/barlow-condensed": "^6.0.0",
+    "@napi-rs/canvas": "^1.2.1"
+  }
+}
