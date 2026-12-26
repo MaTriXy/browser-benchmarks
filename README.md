@@ -117,3 +117,13 @@ Run `python3 results.py` with Python 3.11+ from the repository root to verify th
 For new measurements, copy the scripts from [live](live/), [cloud](cloud/) or [local](local/) into a fresh directory and follow that folder's instructions. Use a disposable machine. The synthetic Chromium scripts disable sandboxing for the local fixtures. The live suite leaves Chromium sandboxing enabled.
 
 To contribute a run, include browser builds, hardware, commands, URLs or fixture revisions, all attempts including failures, and the timing and memory definitions. Keep different environments separate. Exclude credentials, page bodies and downloaded binaries.
+
+## License
+
+**Free for noncommercial use with attribution.** For commercial licensing, [contact Yossi Elkrief](https://github.com/MaTriXy).
+
+- **Code** — The benchmark scripts, report generators and animation source use the [PolyForm Noncommercial License 1.0.0](LICENSE). When sharing any part of the software, include the license text or its URL and pass along the [required credit](NOTICE). See the license for permitted uses, including its provisions for certain organizations.
+- **Content** — Original documentation, report content, charts, artwork, video and soundtrack are available under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) to the extent covered by rights we hold. When sharing or adapting them, credit Yossi Elkrief, link to the source and license, and indicate changes.
+- **Measurements** — If you publish your own runs or cite individual facts, please use the citation below and include the test conditions. These terms do not restrict use of uncopyrightable facts. Third-party software, fonts and fixtures retain their own licenses.
+
+> Browser Benchmarks by Yossi Elkrief (MaTriXy) · [Source](https://github.com/MaTriXy/browser-benchmarks) · [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) (content)
