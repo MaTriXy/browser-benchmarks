@@ -52,3 +52,29 @@ for suite in ("local", "http", "instabox", "instabox-http"):
                 )
     assert not expected
     print(base.name, len(scores), "visual trials verified")
+
+base = Path(__file__).parent / "websites"
+sites = json.loads((base / "sites.json").read_text())
+expected = {
+    f"{site}-{engine}-{i}"
+    for site, engine, i in product(sites, ["Blood", "Lightpanda", "Chromium"], range(3))
+}
+with (base / "scores.csv").open() as f:
+    scores = list(csv.DictReader(f))
+for line, score in zip(
+    (base / "raw.jsonl").read_text().splitlines(), scores, strict=True
+):
+    r = json.loads(line)
+    expected.remove(r["id"])
+    assert r["id"] == score["id"] and r["url"] == sites[r["site"]]
+    if "digest" in r:
+        data = (base / "shots" / (r["id"] + ".png")).read_bytes()
+        assert hashlib.sha256(data).hexdigest() == r["digest"]
+        assert list(struct.unpack(">II", data[16:24])) == r["dimensions"]
+    if score["diff"]:
+        assert score["eligible"] == "True" and 0 <= float(score["diff"]) <= 100
+        assert (base / "diff" / (r["id"] + ".png")).is_file()
+    if "error" in r:
+        assert score["eligible"] == "False"
+assert not expected
+print(len(scores), "live website trials verified")

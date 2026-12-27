@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live browser comparison</title>
+  <style>
+    body {
+      color: #e7eefb;
+      background: #0f1827;
+      font: 16px/1.5 system-ui;
+      margin: 3vw auto;
+      padding: 0 3vw;
+      max-width: 1280px;
+    }
+    h1 {
+      font-size: clamp(22px, 4vw, 36px);
+      margin-bottom: 0;
+    }
+    p {
+      color: #bfcee5;
+    }
+    nav {
+      display: flex;
+      gap: 1em;
+      flex-wrap: wrap;
+      align-items: end;
+    }
+    select {
+      display: block;
+      font: inherit;
+      padding: 6px;
+      color: inherit;
+      background: #1b2d45;
+      border: 1px solid #597499;
+      border-radius: 6px;
+    }
+    figure {
+      position: relative;
+      margin: 1em 0 0;
+      background: white;
+      aspect-ratio: 8/5;
+    }
+    img {
+      width: 100%;
+      display: block;
+      position: absolute;
+      inset: 0;
+    }
+    #left {
+      clip-path: inset(0 50% 0 0);
+    }
+    #divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #eb4a55;
+      box-shadow: 0 0 3px #000;
+    }
+    input {
+      width: 100%;
+      margin: 1em 0;
+      accent-color: #eb4a55;
+    }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 1em;
+      flex-wrap: wrap;
+    }
+  </style>
+  <h1>Compare live browser captures</h1>
+  <p>
+    Move the slider to reveal either screenshot. The difference view marks a
+    pixel red if any red, green or blue channel changed by more than 8 out of
+    255. Live content may change between visits.
+  </p>
+  <nav>
+    <label
+      >Page<select id="site">
+        <option>Yahoo</option>
+        <option>Ynet</option>
+        <option>BBC</option>
+        <option>Apple</option>
+        <option>Wikipedia</option>
+      </select></label
+    >
+    <label
+      >Left side<select id="engine">
+        <option>Blood</option>
+        <option>Lightpanda</option>
+        <option>Chromium</option>
+      </select></label
+    >
+    <label
+      >Round<select id="round">
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+      </select></label
+    >
+    <label
+      >Display<select id="mode">
+        <option>Split</option>
+        <option>Difference</option>
+      </select></label
+    >
+  </nav>
+  <figure>
+    <img id="right" alt="Chromium reference" /><img
+      id="left"
+      alt="Selected engine"
+    />
+    <div id="divider"></div>
+  </figure>
+  <input
+    type="range"
+    id="split"
+    aria-label="Reveal left screenshot"
+    value="50"
+  />
+  <footer>
+    <b id="label"></b><output id="percentage"></output><b id="reference"></b>
+  </footer>
+  <script>
+    const el = (id) => document.getElementById(id);
+    function move() {
+      const x = el("split").value;
+      el("left").style.clipPath = "inset(0 " + (100 - x) + "% 0 0)";
+      el("divider").style.left = x + "%";
+    }
+    function update() {
+      const site = el("site").value,
+        engine = el("engine").value,
+        i = Number(el("round").value) - 1;
+      const j = engine === "Chromium" ? (i + 1) % 3 : i;
+      const id = site + "-" + engine + "-" + i;
+      const valid = values[id] !== undefined;
+      const diff = el("mode").value === "Difference";
+      el("left").parentElement.style.display = valid ? "block" : "none";
+      if (!valid) {
+        el("split").style.display = "none";
+        el("label").textContent = engine + " · round " + (i + 1);
+        el("percentage").textContent = "No comparable capture";
+        el("reference").textContent = "";
+        return;
+      }
+      el("left").src = "shots/" + id + ".png";
+      el("right").src = diff
+        ? "diff/" + id + ".png"
+        : "shots/" + site + "-Chromium-" + j + ".png";
+      for (const key of ["left", "divider", "split"])
+        el(key).style.display = diff ? "none" : "block";
+      el("label").textContent = engine + " · round " + (i + 1);
+      el("reference").textContent = "Chromium · round " + (j + 1);
+      el("percentage").textContent =
+        values[id] === undefined
+          ? "Unscored"
+          : values[id].toFixed(2) + "% changed";
+      move();
+    }
+    document.querySelectorAll("select").forEach((s) => (s.onchange = update));
+    el("split").oninput = move;
+  </script>
+  <script src="values.js"></script>
+  <script>
+    update();
+  </script>
+</html>

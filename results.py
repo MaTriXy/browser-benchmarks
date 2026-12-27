@@ -180,7 +180,7 @@ for name in NAMES:
     label = "Reference" if name == "Chromium" else f"{diff:.2f}%"
     add("| " + " | ".join([name, *values, label]) + " |")
 add("""
-[Compare the actual screenshots](visual/) · [All 12 InstaBox workloads and winners](visual/instabox/) · [Local ARM64 comparison](visual/local/)
+[Live screenshots of Yahoo, Ynet, BBC, Apple and Wikipedia](visual/websites/) · [Controlled screenshots](visual/) · [All 12 InstaBox workloads and winners](visual/instabox/) · [Local ARM64 comparison](visual/local/)
 
 ## Compatibility
 

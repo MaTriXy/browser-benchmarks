@@ -1,5 +1,7 @@
 # What does a screenshot cost?
 
+**New** · [Live website screenshots, pixel differences and Chromium repeat visits](websites/)
+
 [InstaBox results](instabox/) · [Local ARM64 results](local/) · [Local HTTP control](http/) · [Fixture](fixture.html) · [Driver](driver.mjs) · [Memory sampler](run.py)
 
 27 December 2026 · Blood Browser 0.1.1 · Lightpanda 1.0.11 · Chromium headless shell 151.0.7922.108 on [InstaBox](../cloud/host.txt) and 151.0.7922.34 on [ARM64](../local/).

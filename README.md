@@ -105,7 +105,7 @@ InstaBox medians over three trials with one fixture tab. Memory columns show sam
 | Blood | 32.8 | 67.2 | 67.2 | 69.3 | 0.15% |
 | Chromium | 219.4 | 387.7 | 355.6 | 354.2 | Reference |
 
-[Compare the actual screenshots](visual/) · [All 12 InstaBox workloads and winners](visual/instabox/) · [Local ARM64 comparison](visual/local/)
+[Live screenshots of Yahoo, Ynet, BBC, Apple and Wikipedia](visual/websites/) · [Controlled screenshots](visual/) · [All 12 InstaBox workloads and winners](visual/instabox/) · [Local ARM64 comparison](visual/local/)
 
 ## Compatibility
 

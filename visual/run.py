@@ -56,9 +56,12 @@ def mem(group, field="current"):
         return round(int((group / ("memory." + field)).read_text()) / 1048576, 3)
 
 
-def trial(engine, w, h, n, r):
+def trial(engine, w, h, n, r, site=None):
     id = f"{engine}-{w}-{n}-{r}"
     row = dict(id=id, engine=engine, w=w, h=h, tabs=n, round=r)
+    if site:
+        id = f"{site}-{engine}-{r}"
+        row.update(id=id, site=site)
     group = None if "--pss-only" in sys.argv else cg / ("visual-" + str(os.getpid()))
     if group:
         sp.run(["sudo", "-n", "mkdir", str(group)], check=True)
@@ -97,6 +100,17 @@ def trial(engine, w, h, n, r):
     with tempfile.TemporaryDirectory() as tmp:
         cmd = bins[engine].copy()
         if engine == "Chromium":
+            if site:
+                cmd = [
+                    arg
+                    for arg in cmd
+                    if arg
+                    not in (
+                        "--no-sandbox",
+                        "--enable-unsafe-swiftshader",
+                        "--use-angle=swiftshader",
+                    )
+                ]
             cmd.insert(1, "--user-data-dir=" + tmp)
         b = sp.Popen(
             cmd,
@@ -118,7 +132,9 @@ def trial(engine, w, h, n, r):
             else:
                 raise RuntimeError("browser startup")
             client = sp.Popen(
-                ["node", "driver.mjs", str(w), str(h), str(n), id],
+                ["node", "websites/site.mjs", site, id]
+                if site
+                else ["node", "driver.mjs", str(w), str(h), str(n), id],
                 stdin=sp.PIPE,
                 stdout=sp.PIPE,
             )
@@ -127,11 +143,11 @@ def trial(engine, w, h, n, r):
                 if not select.select([client.stdout], [], [], timeout)[0]:
                     raise TimeoutError("driver")
                 msg = json.loads(client.stdout.readline())
+                row.update(msg)
                 if "error" in msg:
                     raise RuntimeError(msg["error"])
-                row.update(msg)
 
-            receive(90)
+            receive(35 if site else 90)
             row["before"] = sample(group, b.pid)
             row["cgBefore"] = mem(group)
             if group:
@@ -188,6 +204,36 @@ def trial(engine, w, h, n, r):
                         time.sleep(0.02)
     return row
 
+
+if "--websites" in sys.argv:
+    base = Path("websites")
+    (base / "shots").mkdir(exist_ok=True)
+    dst = base / "raw.jsonl"
+    done = (
+        {json.loads(s)["id"] for s in dst.read_text().splitlines()}
+        if dst.exists()
+        else set()
+    )
+    names = list(bins)
+    for r in range(3):
+        for i, site in enumerate(json.loads((base / "sites.json").read_text())):
+            for j in range(3):
+                engine = names[(i + j + r) % 3]
+                if f"{site}-{engine}-{r}" in done:
+                    continue
+                row = trial(engine, 1280, 800, 1, r, site)
+                with dst.open("a") as f:
+                    print(json.dumps(row), file=f)
+                print(
+                    row["id"],
+                    row.get("status"),
+                    row.get("title"),
+                    row.get("chars"),
+                    row.get("peak"),
+                    row.get("error"),
+                    flush=True,
+                )
+    sys.exit()
 
 Path("shots").mkdir(exist_ok=True)
 dst = Path("raw.jsonl")
