@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:Barlow;src:url(data:font/woff2;base64,FONTDATA)}
+*{box-sizing:border-box}
+body{margin:0;background:#10162b;color:white;font:1.4vw sans-serif}
+section{position:absolute;width:32vw;height:48vh;overflow:hidden;background:#223151}
+h2{margin:1vw;font:bold 1.4vw sans-serif;letter-spacing:.1vw}
+img,svg,canvas,article{display:block;width:30vw;height:36vh;margin:auto}
+article{display:grid;grid-template-columns:1fr 2fr 1fr;grid-template-rows:1fr 1fr;gap:.6vw}
+i{background:#00cca8}i:nth-child(2n){background:#ffac48}i:first-child{grid-row:span 2}
+p{font:4vw Barlow,serif;line-height:1;margin:1vw;color:#ffd382}
+</style>
+<section style="left:0.66vw;top:1vh"><h2>01 · PNG</h2><img src="data:image/png;base64,PNGDATA"></section>
+<section style="left:34vw;top:1vh"><h2>02 · SVG</h2><svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#3f56c0"/><circle cx="150" cy="94" r="72" fill="#ffce58"/><path d="M0 190L90 70L175 155L218 97L300 190Z" fill="#19cfac"/></svg></section>
+<section style="left:67.33vw;top:1vh"><h2>03 · CSS GRID</h2><article><i></i><i></i><i></i><i></i><i></i></article></section>
+<section style="left:.66vw;top:51vh"><h2>04 · CANVAS 2D</h2><canvas width="600" height="400"></canvas></section>
+<section style="left:34vw;top:51vh"><h2>05 · WEBGL</h2><canvas width="600" height="400"></canvas></section>
+<section style="left:67.33vw;top:51vh"><h2>06 · WEB FONT</h2><p>Browser<br>Battle<br>012345</p></section>
+<script>
+window.probe={canvas:false,webgl:false}
+try{
+ const ctx=document.querySelectorAll('canvas')[0].getContext('2d')
+ for(let i=0;i<12;i++){ctx.fillStyle=i%2?'#ffc556':'#17d8bc';ctx.fillRect(50*i,20+i*24,45,380-i*24)}
+ probe.canvas=ctx.getImageData(12,44,1,1).data[3]===255
+}catch(e){}
+try{
+ const gl=document.querySelectorAll('canvas')[1].getContext('webgl',{preserveDrawingBuffer:true})
+ gl.enable(gl.SCISSOR_TEST)
+ for(let i=0;i<6;i++){gl.scissor(i*100,0,100,400);gl.clearColor(.1+i*.14,.8-i*.12,.8,1);gl.clear(gl.COLOR_BUFFER_BIT)}
+ const px=new Uint8Array(4);gl.readPixels(1,1,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);probe.webgl=px[1]>190
+}catch(e){}
+</script>

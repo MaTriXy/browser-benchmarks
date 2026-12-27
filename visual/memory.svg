@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 438" role="img" aria-labelledby="title desc">
+<title id="title">Blood Browser memory before and during screenshot capture</title>
+<desc id="desc">One loaded tab on InstaBox. Bars show median sampled PSS before capture and the increase to the median peak in MiB.</desc>
+<rect width="900" height="438" rx="18" fill="#10162b"/>
+<g font-family="system-ui,sans-serif" fill="#fafaff">
+<text x="40" y="48" font-size="17" fill="#a9bada" letter-spacing="2">INSTABOX   /   BLOOD BROWSER   /   ONE TAB</text>
+<text x="40" y="93" font-size="32" font-weight="700">Memory during a screenshot</text>
+<rect x="40" y="121" width="18" height="18" fill="#39cfba"/><text x="68" y="136" font-size="18">Before capture</text>
+<rect x="270" y="121" width="18" height="18" fill="#ffb14f"/><text x="298" y="136" font-size="18">Increase to sampled peak</text>
+<text x="40" y="199" font-size="21">720p</text>
+<rect x="135" y="171" width="263.94" height="41" fill="#39cfba"/>
+<rect x="398.94" y="171" width="46.10" height="41" fill="#ffb14f"/>
+<text x="150" y="199" fill="#10162b" font-size="19" font-weight="600">33.0</text>
+<text x="461.05" y="199" font-size="21" font-weight="700">38.8 MiB</text>
+<text x="40" y="266" font-size="21">1080p</text>
+<rect x="135" y="238" width="265.48" height="41" fill="#39cfba"/>
+<rect x="400.48" y="238" width="78.50" height="41" fill="#ffb14f"/>
+<text x="150" y="266" fill="#10162b" font-size="19" font-weight="600">33.2</text>
+<text x="494.98" y="266" font-size="21" font-weight="700">43.0 MiB</text>
+<text x="40" y="333" font-size="21">2160p</text>
+<rect x="135" y="305" width="262.50" height="41" fill="#39cfba"/>
+<rect x="397.50" y="305" width="274.78" height="41" fill="#ffb14f"/>
+<text x="150" y="333" fill="#10162b" font-size="19" font-weight="600">32.8</text>
+<text x="688.29" y="333" font-size="21" font-weight="700">67.2 MiB</text>
+<text x="40" y="402" font-size="17" fill="#b7c7df">Median browser PSS across three trials per size. Includes more than pixel storage.</text>
+</g></svg>

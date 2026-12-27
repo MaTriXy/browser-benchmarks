@@ -1,5 +1,6 @@
 """Build the public scorecard from the archived trials, offline."""
 
+import csv
 import json
 from statistics import median
 from pathlib import Path
@@ -72,7 +73,7 @@ add("""# Lightpanda vs Blood Browser vs Chromium
 
 26 December 2026 · [Lightpanda 1.0.11](https://github.com/lightpanda-io/browser/releases/tag/1.0.11) · [Blood Browser 0.1.1](https://github.com/context-dot-dev/blood-browser) · Chromium headless shell 151
 
-[Live sites](#live-websites) · [Per-site winners](#per-site-winners) · [Controlled tests](#controlled-tests) · [Compatibility](#compatibility) · [Reproduce](#reproduce)
+[Live sites](#live-websites) · [Per-site winners](#per-site-winners) · [Controlled tests](#controlled-tests) · [Screenshots](#screenshot-memory-and-fidelity) · [Compatibility](#compatibility) · [Reproduce](#reproduce)
 
 ## Live websites
 
@@ -160,13 +161,34 @@ for folder, filename, title in [
 add("""
 **Uncertainty.** Winners are observed medians. The local shopping gap was only 12 ms. CPU estimates can miss short-lived work. Blood's cloud crawl recorded 0.63, 2.89 and 3.66 CPU seconds, and the VM lost about 15% of monitored CPU time to host contention. Treat the CPU ranking as provisional. The [local pilot](local/local.jsonl) missed exited workers and is excluded from the tables.
 
+## Screenshot memory and fidelity
+
+**Blood produced the closest match to Chromium.** Lightpanda used less memory, but its screenshots showed mostly text on white. The 30.94 MiB Blood result above covers a crawl without screenshots. Here we capture one 4K PNG of a page containing a bitmap, SVG, CSS Grid, Canvas 2D, WebGL and a web font.
+
+InstaBox medians over three trials with one fixture tab. Memory columns show sampled browser PSS in MiB. Changed pixels differ from Chromium by more than 8 in at least one RGB channel.
+
+| Browser | Before | Peak | 200 ms later | Capture ms | Changed pixels |
+|---|---:|---:|---:|---:|---:|""")
+visual = read("visual/instabox/raw.jsonl")
+with open("visual/instabox/scores.csv") as f:
+    changes = {r["id"]: float(r["full_diff_pct"]) for r in csv.DictReader(f) if r["status"] == "ok"}
+for name in NAMES:
+    group = [x for x in visual if x["engine"] == name and x["tabs"] == 1 and x["h"] == 2160]
+    assert len(group) == 3
+    values = [f"{median(x[key] for x in group):.1f}" for key in ("before", "peak", "settled", "ms")]
+    diff = median(changes[x["id"]] for x in group)
+    label = "Reference" if name == "Chromium" else f"{diff:.2f}%"
+    add("| " + " | ".join([name, *values, label]) + " |")
+add("""
+[Compare the actual screenshots](visual/) · [All 12 InstaBox workloads and winners](visual/instabox/) · [Local ARM64 comparison](visual/local/)
+
 ## Compatibility
 
 | Check | Winner | Evidence |
 |---|---|---|
 | CSS grid width | **Blood and Chromium** | Both measured the expected 180 px. Lightpanda reported 392 px on both hosts. |
 | Hidden text and async click | **Tie** | All three excluded the hidden price and displayed the purchase confirmation. |
-| Screenshot API | **Tie** | All three returned bytes. Pixel fidelity was untested. |
+| Screenshot API | **Tie** | All three returned bytes. See the [pixel comparison](visual/) for differences in output. |
 | TodoMVC interaction | **Tie** | All nine visits added a task with Enter. |
 
 [Cloud probe](cloud/fidelity.jsonl) · [Local probe](local/fidelity.jsonl) · [Test page and probe](cloud/fidelity.mjs)

@@ -1,0 +1,4 @@
+id,status,full_ssim,full_diff_pct,png_ssim,png_diff_pct,svg_ssim,svg_diff_pct,grid_ssim,grid_diff_pct,canvas_ssim,canvas_diff_pct,webgl_ssim,webgl_diff_pct,font_ssim,font_diff_pct
+Blood-1280-1-0,ok,0.996568,0.535,0.999966,0.0515,0.999695,0.2687,0.999949,0.121,0.998823,0.6742,0.999932,0.0612,0.980681,2.0329
+Lightpanda-1280-1-0,ok,0.478046,99.8247,0.418321,99.8996,0.540355,99.8966,0.601199,99.8048,0.444344,99.7633,0.603085,99.8348,0.293131,99.7489
+Chromium-1280-1-0,ok,1.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0
